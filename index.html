@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cubacigar.com — Premium aged, boutique and extraordinary cigars curated by a Certified Master Tobacconist. Free shipping on orders over $99.">
+  <meta name="csrf-token" content="">
+  <title>Cubacigar — Premium Aged Cigars by a Master Tobacconist</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header"></header>
+
+  <!-- Hero Carousel -->
+  <section class="hero-carousel" id="hero-carousel">
+    <div class="hero-slide active" data-slide="0">
+      <div class="hero-slide__bg" style="background-image:url('images/hero-1.png')"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__eyebrow">Curated by a Certified Master Tobacconist</span>
+        <h1 class="hero-slide__title">The Finest Aged Cigars</h1>
+        <p class="hero-slide__subtitle">A boutique collection of extraordinary, certified aged cigars — hand-selected for the discerning palate since 1995.</p>
+        <a href="product_list.html" class="btn btn-outline">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-slide" data-slide="1">
+      <div class="hero-slide__bg" style="background-image:url('images/hero-2.png')"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__eyebrow">From Our Humidor to Yours</span>
+        <h1 class="hero-slide__title">Cedar-Aged Perfection</h1>
+        <p class="hero-slide__subtitle">Every cigar rests in our climate-controlled humidor until the moment it leaves for your door.</p>
+        <a href="product_list.html?new=1" class="btn btn-outline">Certified Aged</a>
+      </div>
+    </div>
+    <div class="hero-slide" data-slide="2">
+      <div class="hero-slide__bg" style="background-image:url('images/hero-3.png')"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__eyebrow">Exclusive Limited Releases</span>
+        <h1 class="hero-slide__title">Rare &amp; Extraordinary</h1>
+        <p class="hero-slide__subtitle">Limited-production masterpieces from the world's most celebrated cigar makers, available only while stock lasts.</p>
+        <a href="product_list.html?featured=1" class="btn btn-outline">View Deals</a>
+      </div>
+    </div>
+    <button class="hero-arrow hero-arrow--prev" id="hero-prev">‹</button>
+    <button class="hero-arrow hero-arrow--next" id="hero-next">›</button>
+    <div class="hero-controls" id="hero-dots"></div>
+  </section>
+
+  <!-- Trust Bar -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-bar__item">
+        <span class="trust-bar__icon">🚚</span>
+        <div class="trust-bar__text">
+          <strong>Free Shipping</strong>
+          <span>On orders over $99 domestic</span>
+        </div>
+      </div>
+      <div class="trust-bar__item">
+        <span class="trust-bar__icon">🏆</span>
+        <div class="trust-bar__text">
+          <strong>Certified Master Tobacconist</strong>
+          <span>Cigars curated by CMT</span>
+        </div>
+      </div>
+      <div class="trust-bar__item">
+        <span class="trust-bar__icon">🕰️</span>
+        <div class="trust-bar__text">
+          <strong>Certified Aged Cigars</strong>
+          <span>Authentically aged, boutique selection</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Selections -->
+  <section class="section" id="curated">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <h2>Curated Selections</h2>
+        <span class="ornament"></span>
+      </div>
+      <div class="product-grid fade-up">
+        <!-- Card 1 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-1.png" alt="R&D Archetype Tasting Flight">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block" 
+                data-add-to-cart="curated-1"
+                data-product-name="R&D Archetype Tasting Flight + CCT Degree"
+                data-product-brand="R&D Cigars"
+                data-product-price="96.00"
+                data-product-vitola="8 Cigar Tasting Flight"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">R&amp;D Cigars</span>
+            <h3 class="product-card__title">R&amp;D Archetype Tasting Flight + CCT Degree</h3>
+            <p class="product-card__desc">R&amp;D Archetype (8 Cigar) Tasting Flight + Certified Consumer Tobacconist Degree from Tobacconist University</p>
+            <div class="product-card__price">$96.00</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-2.png" alt="2015 R&D Broadleaf">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="curated-2"
+                data-product-name="2015 R&D Broadleaf Capa Especial Green Label"
+                data-product-brand="R&D Cigars"
+                data-product-price="360.15"
+                data-product-vitola="Bundle 25 — Robusto 5&quot;x50rg"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">R&amp;D Cigars</span>
+            <h3 class="product-card__title">2015 R&amp;D Broadleaf Capa Especial Green Label (Bdl 25)</h3>
+            <p class="product-card__desc">Bundle 25 — Rolled 4.2015 — Robusto 5"x50rg, Parejo</p>
+            <div class="product-card__price">$360.15</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-3.png" alt="2019 Southern Classic Anniversary">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="curated-3"
+                data-product-name="2019 Southern Classic Anniversary (Box 10)"
+                data-product-brand="Padrón"
+                data-product-price="360.00"
+                data-product-vitola="Anniversary Churchill 7&quot;x52rg"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Padrón</span>
+            <h3 class="product-card__title">2019 Southern Classic Anniversary (Box 10)</h3>
+            <p class="product-card__desc">Vitola — Anniversary Churchill, 7x52rg — Parejo. 2019 Production, Limited to 200 Boxes.</p>
+            <div class="product-card__price">$360.00</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sales & Deals -->
+  <section class="section section-dark" id="deals">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <h2>Sales &amp; Deals</h2>
+        <div class="ornament-double"><span class="diamond"></span></div>
+      </div>
+      <div class="product-grid product-grid-4 fade-up">
+        <!-- Deal 1 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-deal">Deal</span></div>
+            <img src="images/product-4.png" alt="Diamond Crown Sampler">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="deal-1"
+                data-product-name="2023 Diamond Crown Royal Sampler"
+                data-product-brand="Diamond Crown"
+                data-product-price="65.65"
+                data-product-vitola="4 Cigar Sampler">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Diamond Crown</span>
+            <h3 class="product-card__title">2023 Diamond Crown Royal Sampler (4 Cigars)</h3>
+            <p class="product-card__desc">Vitola — 1 Robusto, 3 Toro</p>
+            <div class="product-card__price">$65.65</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Deal 2 (Reuse image 1) -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-deal">Deal</span></div>
+            <img src="images/product-1.png" alt="Tatuaje Havana VI">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="deal-2"
+                data-product-name="Tatuaje Havana VI Verocu No. 3"
+                data-product-brand="Tatuaje"
+                data-product-price="10.00"
+                data-product-vitola="Corona Gorda 6&quot;x46rg">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Tatuaje</span>
+            <h3 class="product-card__title">Tatuaje Havana VI Verocu No. 3</h3>
+            <p class="product-card__desc">Corona Gorda 6"x46rg, Round</p>
+            <div class="product-card__price">$10.00</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Deal 3 (Reuse image 2) -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-deal">Deal</span></div>
+            <img src="images/product-2.png" alt="Padrón Experience">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="deal-3"
+                data-product-name="The Padrón Experience (24 Cigars)"
+                data-product-brand="Padrón"
+                data-product-price="499.00"
+                data-product-vitola="24 Cigar Sampler">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Padrón</span>
+            <h3 class="product-card__title">The Padrón Experience (24 Cigars + Cutter + Cigar Tube)</h3>
+            <p class="product-card__desc">24 Premium &amp; Aged Cigars — A Horizontal &amp; Vertical Tasting</p>
+            <div class="product-card__price">$499.00</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Deal 4 (Reuse image 3) -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-deal">Deal</span></div>
+            <img src="images/product-3.png" alt="Arturo Fuente 8-5-8">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="deal-4"
+                data-product-name="Arturo Fuente Gran Reserva Claro 8-5-8"
+                data-product-brand="Arturo Fuente"
+                data-product-price="19.00"
+                data-product-vitola="5 Pack — 6&quot;x47rg">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Arturo Fuente</span>
+            <h3 class="product-card__title">Arturo Fuente Gran Reserva Claro 8-5-8 (5 Pack)</h3>
+            <p class="product-card__desc">Vitola — 8-5-8, 6x47rg, Parejo</p>
+            <div class="product-card__price">$19.00</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center fade-up" style="margin-top:var(--space-2xl)">
+        <a href="product_list.html?featured=1" class="view-all-link">View All Deals →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certified Aged Cigars -->
+  <section class="section" id="aged">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <h2>Certified Aged Cigars</h2>
+        <span class="ornament"></span>
+      </div>
+      <div class="product-grid fade-up">
+        <!-- Aged 1 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-1.png" alt="Plasencia Alma Fuerte">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="aged-1"
+                data-product-name="2022 Plasencia Alma Fuerte Nestor IV"
+                data-product-brand="Plasencia"
+                data-product-price="24.35"
+                data-product-vitola="Nestor IV 6.25&quot;x54rg"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Plasencia</span>
+            <h3 class="product-card__title">2022 Plasencia Alma Fuerte Nestor IV (Cigar)</h3>
+            <p class="product-card__desc">Vitola — Nestor IV, 6.25"x54rg — Box Pressed</p>
+            <div class="product-card__price">$24.35</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Aged 2 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-2.png" alt="Tatuaje Surrogates Big Ten">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="aged-2"
+                data-product-name="2023 Tatuaje Surrogates Big Ten"
+                data-product-brand="Tatuaje"
+                data-product-price="9.95"
+                data-product-vitola="Big Ten 5.25&quot;x52rg"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Tatuaje</span>
+            <h3 class="product-card__title">2023 Tatuaje Surrogates Big Ten (Cigar)</h3>
+            <p class="product-card__desc">Vitola — Big Ten, 5.25x52rg, Parejo</p>
+            <div class="product-card__price">$9.95</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+        <!-- Aged 3 -->
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>
+            <img src="images/product-3.png" alt="Dunbarton Stillwell Star Navy">
+            <div class="product-card__quick-add">
+              <button class="btn btn-gold btn-sm btn-block"
+                data-add-to-cart="aged-3"
+                data-product-name="2022 Dunbarton Stillwell Star Navy No. 1056"
+                data-product-brand="Dunbarton"
+                data-product-price="15.95"
+                data-product-vitola="Navy No. 1056 6&quot;x52rg"
+                data-product-aged="true">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">Dunbarton</span>
+            <h3 class="product-card__title">2022 Dunbarton Stillwell Star Navy No. 1056 (Cigar)</h3>
+            <p class="product-card__desc">Vitola — Navy No. 1056, 6x52rg, Parejo</p>
+            <div class="product-card__price">$15.95</div>
+            <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center fade-up" style="margin-top:var(--space-2xl)">
+        <a href="product_list.html?new=1" class="view-all-link">View All Certified Aged →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

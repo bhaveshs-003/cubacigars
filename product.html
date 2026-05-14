@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2022 Plasencia Alma Fuerte Nestor IV — Certified Aged cigar, curated by a Master Tobacconist.">
+  <title>2022 Plasencia Alma Fuerte Nestor IV — Cubacigar</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .pdp-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-3xl); align-items: start; }
+    .pdp-image { position: relative; border-radius: var(--border-radius); overflow: hidden; background: var(--color-bg-surface); cursor: zoom-in; }
+    .pdp-image img { width: 100%; display: block; transition: transform var(--duration-med) var(--ease-smooth); }
+    .pdp-specs { display: flex; flex-wrap: wrap; gap: 0; font-family: var(--font-ui); font-size: 0.8125rem; color: var(--color-muted); margin: var(--space-lg) 0; }
+    .pdp-specs span { padding: 0 var(--space-md); border-right: 1px solid var(--color-border-gold); }
+    .pdp-specs span:first-child { padding-left: 0; }
+    .pdp-specs span:last-child { border-right: none; }
+    .pdp-price { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--color-gold); margin: var(--space-md) 0; }
+    .pdp-stock { font-size: 0.9375rem; color: var(--color-cream); margin-bottom: var(--space-xl); }
+    .pdp-stock .check { color: #5a9a5a; }
+    .pdp-add-row { display: flex; gap: var(--space-md); align-items: stretch; margin-bottom: var(--space-2xl); }
+    .pdp-add-row .qty-stepper { border-radius: var(--border-radius); }
+    .pdp-add-row .btn { flex: 1; }
+    .pdp-divider { height: 1px; background: var(--color-border); margin: var(--space-xl) 0; }
+    .pdp-description { font-family: var(--font-body); font-size: 1rem; color: var(--color-muted); line-height: 1.8; }
+    .pdp-vintage { font-family: var(--font-ui); font-size: 0.75rem; color: var(--color-muted); letter-spacing: 0.08em; font-style: italic; margin-bottom: var(--space-sm); }
+    @media (max-width: 1024px) { .pdp-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="section" style="padding-top:0">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a> <span class="sep">›</span>
+        <a href="product_list.html">Cigars</a> <span class="sep">›</span>
+        <a href="product_list.html?product_brand=Plasencia">Plasencia</a> <span class="sep">›</span>
+        <span class="text-cream">Alma Fuerte Nestor IV</span>
+      </nav>
+
+      <div class="pdp-layout">
+        <!-- Image -->
+        <div class="pdp-image" id="product-zoom">
+          <img src="images/product-1.png" alt="2022 Plasencia Alma Fuerte Nestor IV">
+        </div>
+
+        <!-- Details -->
+        <div>
+          <h4 style="margin-bottom:var(--space-xs)">Plasencia</h4>
+          <h1 class="h2" style="margin-bottom:var(--space-sm)">2022 Plasencia Alma Fuerte Nestor IV (Cigar)</h1>
+          <span class="badge badge-aged" style="margin-bottom:var(--space-md);display:inline-flex">Certified Aged</span>
+          <p class="pdp-vintage">2022 Production</p>
+
+          <div class="pdp-specs">
+            <span>Nestor IV</span>
+            <span>6.25" × 54rg</span>
+            <span>Box Pressed</span>
+            <span>Nicaragua</span>
+          </div>
+
+          <div class="pdp-price">$24.35</div>
+          <div class="pdp-stock"><span class="check">✓</span> In Stock · Free Shipping</div>
+
+          <div class="pdp-add-row">
+            <div class="qty-stepper">
+              <button class="qty-minus">−</button>
+              <span class="qty-value">1</span>
+              <button class="qty-plus">+</button>
+            </div>
+            <button class="btn btn-gold btn-lg" style="flex:1"
+              data-add-to-cart="pdp-main"
+              data-product-name="2022 Plasencia Alma Fuerte Nestor IV"
+              data-product-brand="Plasencia"
+              data-product-price="24.35"
+              data-product-vitola="Nestor IV 6.25&quot;x54rg"
+              data-product-aged="true"
+              data-product-image="images/product-1.png">ADD TO CART</button>
+          </div>
+
+          <div class="pdp-divider"></div>
+
+          <div class="pdp-description">
+            <p>A full-bodied masterpiece from the Plasencia family, the Alma Fuerte Nestor IV is a box-pressed cigar that delivers a complex, rich smoking experience. Featuring aged Nicaraguan tobaccos, this cigar offers notes of dark chocolate, espresso, cedar, and a lingering sweetness on the finish.</p>
+            <p style="margin-top:var(--space-lg)">This certified aged cigar has been resting in our climate-controlled humidor since 2022, allowing the tobaccos to marry and develop even greater depth and complexity. A truly extraordinary smoke for the discerning palate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

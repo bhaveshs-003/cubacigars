@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse our full collection of premium, aged cigars. Filter by brand, line, wrapper, country, vitola and price.">
+  <title>All Cigars — Cubacigar</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .plp-layout { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-2xl); margin-top: var(--header-height); padding-top: var(--space-2xl); }
+    .plp-results__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md); }
+    .plp-results__count { font-family: var(--font-ui); font-size: 0.875rem; color: var(--color-muted); }
+    .filter-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .filter-list:not(.expanded) .filter-list__extra { display: none; }
+    .filter-expander { font-family: var(--font-ui); font-size: 0.75rem; color: var(--color-gold); cursor: pointer; margin-top: var(--space-sm); background: none; border: none; text-align: left; padding: 0; }
+    .filter-expander:hover { color: var(--color-gold-light); }
+    @media (max-width: 1024px) {
+      .plp-layout { grid-template-columns: 1fr; }
+      .filter-sidebar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 2000; max-height: 80vh; overflow-y: auto; border-radius: 16px 16px 0 0; transform: translateY(100%); transition: transform var(--duration-med) var(--ease-smooth); }
+      .filter-sidebar.open { transform: translateY(0); }
+      .filter-mobile-bar { display: flex; }
+    }
+    @media (min-width: 1025px) { .filter-mobile-bar { display: none; } }
+    .filter-mobile-bar { justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); gap: var(--space-md); }
+    .filter-close-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); }
+    .filter-close-row span { font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gold); }
+    #filter-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1999; opacity: 0; visibility: hidden; transition: opacity var(--duration-med), visibility var(--duration-med); }
+    #filter-overlay.open { opacity: 1; visibility: visible; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Mobile filter bar -->
+      <div class="filter-mobile-bar" style="margin-top:var(--header-height);padding-top:var(--space-lg)">
+        <button class="btn btn-outline btn-sm" id="filter-toggle">☰ Filters</button>
+        <div class="select-field" style="display:inline-block">
+          <select class="select-field" id="sort-mobile">
+            <option>From A–Z</option><option>From Z–A</option><option>Newest</option><option>Oldest</option><option>Price: Low → High</option><option>Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="plp-layout">
+        <!-- Filter Sidebar -->
+        <div id="filter-overlay"></div>
+        <aside class="filter-sidebar" id="filter-panel">
+          <div class="filter-close-row" style="display:none">
+            <span>Filters</span>
+            <button id="filter-close" style="color:var(--color-cream);font-size:1.25rem;background:none;border:none;cursor:pointer">✕</button>
+          </div>
+          <div class="filter-chips" id="active-filters">
+            <span class="filter-chip">Tatuaje <span class="filter-chip__remove">×</span></span>
+            <span class="filter-clear">Clear All</span>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Brand</div>
+            <div class="filter-list">
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> R&amp;D Cigars</label>
+              <label class="checkbox-custom"><input type="checkbox" checked><span class="checkmark"></span> Tatuaje</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Padrón</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Arturo Fuente</label>
+              <label class="checkbox-custom filter-list__extra"><input type="checkbox"><span class="checkmark"></span> La Flor Dominicana</label>
+              <label class="checkbox-custom filter-list__extra"><input type="checkbox"><span class="checkmark"></span> Foundation Cigar Co.</label>
+              <label class="checkbox-custom filter-list__extra"><input type="checkbox"><span class="checkmark"></span> PG Cigars</label>
+              <label class="checkbox-custom filter-list__extra"><input type="checkbox"><span class="checkmark"></span> Dunbarton Tobacco &amp; Trust</label>
+            </div>
+            <button class="filter-expander">+ Load More</button>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Line</div>
+            <div class="filter-list">
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> PA/CT Broadleaf Capa Especial</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Havana VI</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Family Reserve</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> 1964 Anniversary Series</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Price Range</div>
+            <div style="display:flex;align-items:center;gap:var(--space-sm);font-size:0.875rem;color:var(--color-muted)">
+              <span>$5</span>
+              <input type="range" min="5" max="500" value="250" style="flex:1;accent-color:var(--color-gold)">
+              <span>$500</span>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Wrapper Color</div>
+            <div class="filter-list">
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Natural</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Maduro</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Sun Grown</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Rosado</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Country</div>
+            <div class="filter-list">
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Nicaragua</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Dominican Republic</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Honduras</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Vitola</div>
+            <div class="filter-list">
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Robusto</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Toro</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Churchill</label>
+              <label class="checkbox-custom"><input type="checkbox"><span class="checkmark"></span> Lancero</label>
+            </div>
+          </div>
+
+          <!-- Mobile apply button -->
+          <div style="margin-top:var(--space-xl);display:none" class="filter-mobile-actions">
+            <button class="btn btn-gold btn-block" id="filter-apply">Apply Filters</button>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div class="plp-results">
+          <div class="plp-results__header">
+            <span class="plp-results__count">274 Cigars Found</span>
+            <select class="select-field" id="sort-desktop">
+              <option>From A–Z</option><option>From Z–A</option><option>Newest</option><option>Oldest</option><option>Price: Low → High</option><option>Price: High → Low</option>
+            </select>
+          </div>
+
+          <div class="product-grid" id="product-grid"></div>
+
+          <div class="pagination">
+            <button class="pagination__btn">‹</button>
+            <button class="pagination__btn active">1</button>
+            <button class="pagination__btn">2</button>
+            <button class="pagination__btn">3</button>
+            <button class="pagination__btn">4</button>
+            <button class="pagination__btn">5</button>
+            <span class="pagination__ellipsis">…</span>
+            <button class="pagination__btn">46</button>
+            <button class="pagination__btn">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Extensive product data set for "filling up" the PLP
+    const allProducts = [];
+    const brands = ['R&D Cigars','Tatuaje','Padrón','Arturo Fuente','Dunbarton','La Flor Dominicana','Foundation','PG Cigars'];
+    const names = [
+      'Archetype Wrapper Tasting Flight','Surrogates Big Ten','1964 Anniversary Toro','Gran Reserva Claro 8-5-8',
+      'Stillwell Star Navy No. 1056','Andalusian Bull','Tabernacle Lancero','La Flor 1994 Rumba',
+      'Havana VI Verocu No. 3','1926 Serie No. 9','Hemingway Short Story','Mi Querida Triqui Traca',
+      'El Septimo Empress of Sheba','Don Carlos Robusto','Liga Privada No. 9','Sobremesa Cervantes',
+      'Oliva Serie V Melanio','Davidoff Millennium Blend','Ashton VSG Sorcerer','My Father Le Bijou 1922'
+    ];
+    const vitolas = ['Robusto 5"x50rg','Toro 6"x52rg','Churchill 7"x48rg','Lancero 7.5"x38rg','Corona 5.5"x42rg'];
+    const prices = [9.95, 11.75, 15.95, 19.00, 24.35, 32.00, 45.00, 65.00, 89.00, 110.00];
+
+    function initPLP() {
+      if (typeof CubaCart === 'undefined') {
+        setTimeout(initPLP, 100);
+        return;
+      }
+
+      for (let i = 0; i < 36; i++) {
+        const brand = brands[i % brands.length];
+        const name = names[i % names.length];
+        const id = `plp-${i}`;
+        const isAged = i % 3 === 0;
+        const price = prices[i % prices.length];
+        const vitola = vitolas[i % vitolas.length];
+        const img = CubaCart.getImageForProduct(id);
+        allProducts.push({ id, brand, name, price, vitola, isAged, img });
+      }
+
+      const grid = document.getElementById('product-grid');
+      const countEl = document.querySelector('.plp-results__count');
+
+      function renderProducts(products) {
+        grid.innerHTML = '';
+        products.forEach(p => {
+          grid.innerHTML += `
+            <div class="product-card">
+              <div class="product-card__image">
+                ${p.isAged ? '<div class="product-card__badge"><span class="badge badge-aged">Aged</span></div>' : ''}
+                <img src="${p.img}" alt="${p.name}">
+                <div class="product-card__quick-add">
+                  <button class="btn btn-gold btn-sm btn-block"
+                    data-add-to-cart="${p.id}"
+                    data-product-name="${p.name}"
+                    data-product-brand="${p.brand}"
+                    data-product-price="${p.price}"
+                    data-product-vitola="${p.vitola}"
+                    data-product-aged="${p.isAged}"
+                    data-product-image="${p.img}">Add to Cart</button>
+                </div>
+              </div>
+              <div class="product-card__body" onclick="window.location.href='product.html?id=${p.id}'" style="cursor:pointer">
+                <span class="product-card__brand">${p.brand}</span>
+                <h3 class="product-card__title">${p.name}</h3>
+                <p class="product-card__desc">Vitola — ${p.vitola}, Parejo</p>
+                <div class="product-card__price">$${p.price.toFixed(2)}</div>
+                <div class="product-card__stock"><span class="in-stock">✓ In Stock</span> · Free Shipping</div>
+              </div>
+            </div>`;
+        });
+        countEl.textContent = `${products.length} Cigars Found`;
+        if (typeof initFadeUp === 'function') initFadeUp();
+      }
+
+      // Sort Logic
+      function handleSort(val) {
+        let sorted = [...allProducts];
+        if (val === 'Price: Low → High') sorted.sort((a,b) => a.price - b.price);
+        else if (val === 'Price: High → Low') sorted.sort((a,b) => b.price - a.price);
+        else if (val === 'From A–Z') sorted.sort((a,b) => a.name.localeCompare(b.name));
+        else if (val === 'From Z–A') sorted.sort((a,b) => b.name.localeCompare(a.name));
+        renderProducts(sorted);
+      }
+
+      const sortDesktop = document.getElementById('sort-desktop');
+      const sortMobile = document.getElementById('sort-mobile');
+      if (sortDesktop) sortDesktop.addEventListener('change', (e) => handleSort(e.target.value));
+      if (sortMobile) sortMobile.addEventListener('change', (e) => handleSort(e.target.value));
+
+      // Simple Filter Logic simulation
+      document.querySelectorAll('.filter-list input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checkedCount = document.querySelectorAll('.filter-list input:checked').length;
+          if (checkedCount > 0) {
+            const filtered = allProducts.filter((_, i) => i % 2 === 0);
+            renderProducts(filtered);
+          } else {
+            renderProducts(allProducts);
+          }
+        });
+      });
+
+      // Active filter removal simulation
+      document.querySelectorAll('.filter-chip__remove').forEach(rm => {
+        rm.addEventListener('click', () => {
+          rm.parentElement.remove();
+          renderProducts(allProducts);
+        });
+      });
+
+      // Initial render
+      renderProducts(allProducts);
+    }
+
+    document.addEventListener('DOMContentLoaded', initPLP);
+  </script>
+</body>
+</html>

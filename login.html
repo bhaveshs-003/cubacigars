@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to your Cubacigar.com account to view your orders and manage your profile.">
+  <title>Login — Cubacigar</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-xl); }
+    .auth-card { background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-3xl); width: 100%; max-width: 440px; text-align: center; }
+    .auth-card__logo { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-gold); margin-bottom: var(--space-xs); }
+    .auth-card__tagline { font-family: var(--font-ui); font-size: 0.6875rem; color: var(--color-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: var(--space-2xl); }
+    .auth-card h1 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-cream); margin-bottom: var(--space-xl); }
+    .auth-form { display: flex; flex-direction: column; gap: var(--space-lg); text-align: left; }
+    .auth-link { font-family: var(--font-ui); font-size: 0.8125rem; color: var(--color-muted); margin-top: var(--space-lg); }
+    .auth-link a { color: var(--color-gold); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-card__logo">CUBACIGAR</div>
+      <div class="auth-card__tagline">Est. 1995 · Master Tobacconist</div>
+      <h1>Welcome Back</h1>
+      <form class="auth-form" action="#" method="POST">
+        <div>
+          <label class="input-label" for="login-email">Email</label>
+          <input type="email" class="input-field" id="login-email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div>
+          <label class="input-label" for="login-password">Password</label>
+          <input type="password" class="input-field" id="login-password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg btn-block">SIGN IN</button>
+      </form>
+      <p class="auth-link">Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+  </div>
+  <script src="components.js"></script>
+</body>
+</html>
